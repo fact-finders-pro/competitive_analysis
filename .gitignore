@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# VS Code
+.vscode/
+
+# Project Data (Large files)
+*.csv
+processed_data.csv
+cleaned_data.csv
+final_data.csv
+data.csv
+ml_data.csv
+
+# Models (Optional: keep if small enough for git, ignore if too large)
+# models/
+
+# Logs
+*.log

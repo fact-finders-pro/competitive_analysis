@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitive Analysis Founder Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .section-title {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+            font-size: 1.2em;
+            color: #7f8c8d;
+        }
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f6f3;
+            border-left: 5px solid #1abc9c;
+            border-radius: 4px;
+        }
+
+        .score-display {
+            font-size: 2em;
+            color: #16a085;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .component-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .component-val {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Fact Finders Pro</h1>
+
+    <div class="container">
+        <form id="founderForm">
+            <!-- Basic Info -->
+            <div class="section-title">Company Basics</div>
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" id="name" required placeholder="e.g. MyAI Startup">
+            </div>
+            <div class="form-group">
+                <label>Short Description</label>
+                <input type="text" id="short_description" placeholder="A one-line pitch">
+            </div>
+            <div class="form-group">
+                <label>Full Description</label>
+                <textarea id="description" rows="3" placeholder="Detailed description of what you do..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Categories (comma separated)</label>
+                <input type="text" id="categories" placeholder="AI, SaaS, B2B">
+            </div>
+
+            <!-- Traction -->
+            <div class="section-title">Traction Metrics</div>
+            <div class="form-group">
+                <label>Monthly Website Visits</label>
+                <input type="number" id="semrush_visits_latest_month" value="1000">
+            </div>
+            <div class="form-group">
+                <label>Visits MoM Growth (%)</label>
+                <input type="number" id="semrush_visits_mom_pct" value="5.0" step="0.1">
+            </div>
+            <div class="form-group">
+                <label>Social Media Growth (%)</label>
+                <input type="number" id="social_growth_pct" value="2.0" step="0.1">
+            </div>
+
+            <!-- Engagement -->
+            <div class="section-title">Engagement (EEV)</div>
+            <div class="component-grid">
+                <div>
+                    <label>Current Waitlist</label>
+                    <input type="number" id="waitlist_cur" value="500">
+                </div>
+                <div>
+                    <label>Previous Waitlist</label>
+                    <input type="number" id="waitlist_prev" value="400">
+                </div>
+                <div>
+                    <label>Current Beta Users</label>
+                    <input type="number" id="beta_cur" value="50">
+                </div>
+                <div>
+                    <label>Previous Beta Users</label>
+                    <input type="number" id="beta_prev" value="10">
+                </div>
+            </div>
+
+            <!-- Company Stats -->
+            <div class="section-title">Company Stats</div>
+            <div class="component-grid">
+                <div>
+                    <label>Funding Rounds</label>
+                    <input type="number" id="num_funding_rounds" value="1">
+                </div>
+                <div>
+                    <label>Investors</label>
+                    <input type="number" id="num_investors" value="2">
+                </div>
+            </div>
+            <div class="form-group" style="margin-top: 15px;">
+                <label>Has Website Traffic?</label>
+                <select id="has_website_traffic">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <!-- IP -->
+            <div class="section-title">Intellectual Property</div>
+            <div class="component-grid">
+                <div>
+                    <label>Patents Granted</label>
+                    <input type="number" id="ipqwery_num_patent_granted" value="0">
+                </div>
+                <div>
+                    <label>Trademarks Registered</label>
+                    <input type="number" id="ipqwery_num_trademark_registered" value="0">
+                </div>
+            </div>
+
+            <div class="section-title">AI Analysis (Optional)</div>
+            <div class="form-group">
+                <label>OpenAI API Key (for reasoning)</label>
+                <input type="password" id="openai_api_key" placeholder="sk-...">
+            </div>
+
+            <button type="submit" style="margin-top: 25px;">Analyze Startup</button>
+        </form>
+
+        <div id="result">
+            <h3 style="text-align: center; margin-top: 0;">Analysis Results</h3>
+            <div class="score-display">
+                Score: <span id="finalScore">--</span> / 100
+            </div>
+            <p style="text-align: center; font-weight: bold;" id="interpretation"></p>
+
+            <div id="reasoningBox"
+                style="background: white; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #ddd; display: none;">
+                <strong>🤖 AI Reasoning:</strong>
+                <p id="reasoningText" style="margin-top: 5px; color: #555;"></p>
+            </div>
+
+            <div class="component-grid">
+                <div class="component-box">
+                    <div>USP Score</div>
+                    <div class="component-val" id="uspScore">--</div>
+                </div>
+                <div class="component-box">
+                    <div>GTM Score</div>
+                    <div class="component-val" id="gtmScore">--</div>
+                </div>
+                <div class="component-box">
+                    <div>Pricing Score</div>
+                    <div class="component-val" id="pricingScore">--</div>
+                </div>
+                <div class="component-box">
+                    <div>Tech Score</div>
+                    <div class="component-val" id="techScore">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('founderForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Analyzing...";
+            btn.disabled = true;
+
+            const getVal = (id, type = 'str') => {
+                const el = document.getElementById(id);
+                return type === 'int' ? parseInt(el.value) || 0 :
+                    type === 'float' ? parseFloat(el.value) || 0.0 :
+                        el.value;
+            };
+
+            const payload = {
+                name: getVal('name'),
+                short_description: getVal('short_description'),
+                description: getVal('description'),
+                categories: getVal('categories'),
+
+                semrush_visits_latest_month: getVal('semrush_visits_latest_month', 'float'),
+                semrush_visits_mom_pct: getVal('semrush_visits_mom_pct', 'float'),
+                social_growth_pct: getVal('social_growth_pct', 'float'),
+
+                waitlist_cur: getVal('waitlist_cur', 'float'),
+                waitlist_prev: getVal('waitlist_prev', 'float'),
+                beta_cur: getVal('beta_cur', 'float'),
+                beta_prev: getVal('beta_prev', 'float'),
+
+                num_funding_rounds: getVal('num_funding_rounds', 'float'),
+                num_investors: getVal('num_investors', 'float'),
+                has_website_traffic: getVal('has_website_traffic', 'int'),
+
+                ipqwery_num_patent_granted: getVal('ipqwery_num_patent_granted', 'float'),
+                ipqwery_num_trademark_registered: getVal('ipqwery_num_trademark_registered', 'float'),
+
+                openai_api_key: getVal('openai_api_key')
+            };
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+
+                    document.getElementById('finalScore').innerText = data.sustainability_score.toFixed(1);
+                    document.getElementById('uspScore').innerText = data.component_scores.usp.toFixed(1);
+                    document.getElementById('gtmScore').innerText = data.component_scores.gtm.toFixed(1);
+                    document.getElementById('pricingScore').innerText = data.component_scores.pricing.toFixed(1);
+                    document.getElementById('techScore').innerText = data.component_scores.tech.toFixed(1);
+
+                    const score = data.sustainability_score;
+                    let interp = "";
+                    if (score > 70) interp = "🚀 Aggressive Growth / Unicorn Potential";
+                    else if (score > 50) interp = "📈 Healthy Growth / Solid Business";
+                    else interp = "⚠️ Needs Improvement / High Competition";
+
+                    document.getElementById('interpretation').innerText = interp;
+
+                    if (data.reasoning) {
+                        document.getElementById('reasoningText').innerText = data.reasoning;
+                        document.getElementById('reasoningBox').style.display = 'block';
+                    } else {
+                        document.getElementById('reasoningBox').style.display = 'none';
+                    }
+
+                    document.getElementById('result').style.display = 'block';
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                } else {
+                    alert("Error from API: " + response.statusText);
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Failed to connect to API. Is it running?");
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
